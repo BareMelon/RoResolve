@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="RoResolve documentation for creating and exporting Roblox cinematics."
+    />
+    <link rel="icon" href="./assets/roresolve-icon.png" type="image/png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>RoResolve Documentation</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to documentation</a>
+
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="RoResolve documentation home">
+        <img src="./assets/roresolve-icon.png" alt="" />
+        <span>RoResolve</span>
+        <small>Docs</small>
+      </a>
+
+      <label class="search-box" for="docs-search">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="docs-search"
+          type="search"
+          placeholder="Search documentation"
+          autocomplete="off"
+        />
+        <kbd>Ctrl K</kbd>
+      </label>
+
+      <div class="topbar-meta">
+        <span class="version">0.9 Beta</span>
+        <a href="mailto:fyhngustav3@gmail.com">Support</a>
+      </div>
+
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <div class="docs-layout">
+      <aside class="sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p>Start here</p>
+          <a href="#overview" class="active">Overview</a>
+          <a href="#getting-started">Getting started</a>
+
+          <p>Create</p>
+          <a href="#camera-clips">Camera clips</a>
+          <a href="#automatic-shots">Automatic shots</a>
+          <a href="#timeline">Timeline editing</a>
+          <a href="#effects">Effects and audio</a>
+
+          <p>Ship</p>
+          <a href="#preview">Preview</a>
+          <a href="#export">Export to game</a>
+          <a href="#runtime">Runtime API</a>
+
+          <p>Reference</p>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </nav>
+
+        <div class="sidebar-help">
+          <strong>Need help?</strong>
+          <span>Discord: baremelon</span>
+          <a href="mailto:fyhngustav3@gmail.com">Send an email</a>
+        </div>
+      </aside>
+
+      <main id="content" class="content">
+        <div class="search-empty" hidden>
+          <strong>No matching documentation</strong>
+          <span>Try searching for camera, timeline, export, or audio.</span>
+        </div>
+
+        <section id="overview" data-search-section data-title="Overview">
+          <p class="eyebrow">Documentation</p>
+          <h1>Create cinematics inside Roblox Studio.</h1>
+          <p class="lead">
+            RoResolve lets you capture camera paths in the real Workspace, edit them on a
+            multi-track timeline, add visual and audio layers, then export a runtime-ready
+            cutscene into your game.
+          </p>
+
+          <div class="notice">
+            <strong>RoResolve 0.9 is currently in beta.</strong>
+            <span>Back up important places before making large edits.</span>
+          </div>
+
+          <figure class="product-shot">
+            <img
+              src="./assets/timeline.png"
+              alt="RoResolve timeline, library, inspector, and Studio viewport"
+            />
+            <figcaption>The editor stays docked around the real Studio viewport.</figcaption>
+          </figure>
+
+          <div class="feature-list" aria-label="Main RoResolve features">
+            <article>
+              <span>01</span>
+              <div>
+                <h2>Capture</h2>
+                <p>Add any number of camera keyframes without losing normal Studio camera controls.</p>
+              </div>
+            </article>
+            <article>
+              <span>02</span>
+              <div>
+                <h2>Edit</h2>
+                <p>Arrange camera, lighting, text, effects, time, and audio on one timeline.</p>
+              </div>
+            </article>
+            <article>
+              <span>03</span>
+              <div>
+                <h2>Export</h2>
+                <p>Install the cinematic and runtime into your place only when you choose to export.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="getting-started" data-search-section data-title="Getting started">
+          <p class="eyebrow">Start here</p>
+          <h2>Getting started</h2>
+          <p>Open a place in Roblox Studio, then use the RoResolve toolbar button to show the editor.</p>
+
+          <ol class="steps">
+            <li>
+              <span>1</span>
+              <div><strong>Create a project</strong><p>Open Projects in the Library and choose Create Cinematic.</p></div>
+            </li>
+            <li>
+              <span>2</span>
+              <div><strong>Move the playhead</strong><p>Choose where the first camera clip should begin.</p></div>
+            </li>
+            <li>
+              <span>3</span>
+              <div><strong>Press Create Clip</strong><p>The editor docks close and the compact Clip Creator opens.</p></div>
+            </li>
+            <li>
+              <span>4</span>
+              <div><strong>Capture and insert</strong><p>Add at least two keyframes, preview the path, then finish the clip.</p></div>
+            </li>
+          </ol>
+
+          <div class="callout">
+            <strong>Where projects are saved</strong>
+            <p>
+              Editable projects live in <code>ServerStorage.CinematicProjects</code>. RoResolve
+              autosaves changes into the place, while <kbd>Ctrl S</kbd> remains Studio's normal save.
+            </p>
+          </div>
+        </section>
+
+        <section id="camera-clips" data-search-section data-title="Camera clips">
+          <p class="eyebrow">Create</p>
+          <h2>Camera clips</h2>
+          <p>
+            A camera clip is a path made from views captured through the Studio camera. Existing
+            keyframes remain visible while you capture more, so the shot stays understandable.
+          </p>
+
+          <figure class="product-shot compact">
+            <img src="./assets/camera-clip.png" alt="RoResolve camera clip creator and path controls" />
+            <figcaption>Review the full path before committing it to the timeline.</figcaption>
+          </figure>
+
+          <ol class="steps">
+            <li><span>1</span><div><strong>Position the camera</strong><p>Use normal Studio mouse-look and movement.</p></div></li>
+            <li><span>2</span><div><strong>Add Keyframe</strong><p>Capture the current camera CFrame and field of view.</p></div></li>
+            <li><span>3</span><div><strong>End Keyframes</strong><p>Enter path review after capturing at least two views.</p></div></li>
+            <li><span>4</span><div><strong>Review the motion</strong><p>Preview, move points, move the whole path, or hide the guides.</p></div></li>
+            <li><span>5</span><div><strong>Finish Clip</strong><p>Name it, choose timing and interpolation, then insert it.</p></div></li>
+          </ol>
+
+          <h3>Motion styles</h3>
+          <div class="definition-list">
+            <div><strong>Smooth</strong><span>Flowing interpolation through the full path.</span></div>
+            <div><strong>Linear</strong><span>Constant interpolation between each keyframe.</span></div>
+            <div><strong>Hard Cut</strong><span>Jumps directly from one captured view to the next.</span></div>
+          </div>
+
+          <h3>Edit an existing clip</h3>
+          <p>
+            Double-click a camera clip, right-click and choose <strong>Edit</strong>, or select it and
+            press Edit. Changes replace the clip only after you finish the review workflow.
+          </p>
+        </section>
+
+        <section id="automatic-shots" data-search-section data-title="Automatic shots">
+          <p class="eyebrow">Create</p>
+          <h2>Automatic shots</h2>
+          <p>
+            Generate common camera moves from a selected Part or Model. RoResolve creates a temporary
+            world-space preview first, so nothing is inserted before you confirm the result.
+          </p>
+
+          <div class="tag-list" aria-label="Automatic shot types">
+            <span>Orbit</span><span>Dolly</span><span>Truck</span><span>Crane</span>
+            <span>Arc Reveal</span><span>Follow</span><span>Establishing Sweep</span><span>Dolly Zoom</span>
+          </div>
+
+          <div class="callout">
+            <strong>Target-bound movement</strong>
+            <p>
+              Shots that follow or orbit a subject store their camera motion relative to that target.
+              If the target moves later, the authored camera path moves with it.
+            </p>
+          </div>
+        </section>
+
+        <section id="timeline" data-search-section data-title="Timeline editing">
+          <p class="eyebrow">Edit</p>
+          <h2>Timeline editing</h2>
+          <p>Use the timeline to position, retime, layer, and organize the complete cinematic.</p>
+
+          <div class="action-table" role="table" aria-label="Timeline actions">
+            <div class="table-head" role="row"><span>Action</span><span>How it works</span></div>
+            <div role="row"><strong>Scrub</strong><span>Drag the playhead or click-drag the ruler.</span></div>
+            <div role="row"><strong>Move</strong><span>Drag the body of an unlocked clip.</span></div>
+            <div role="row"><strong>Trim</strong><span>Select a clip and drag either edge.</span></div>
+            <div role="row"><strong>Fade</strong><span>Drag the small top-corner handles on supported clips.</span></div>
+            <div role="row"><strong>Multi-select</strong><span>Hold Shift while selecting clips.</span></div>
+            <div role="row"><strong>Split</strong><span>Place the playhead inside a selected clip and press Split.</span></div>
+            <div role="row"><strong>New track</strong><span>Drag a clip onto Drop for New Track below the final lane.</span></div>
+            <div role="row"><strong>Snap</strong><span>Align clips to the playhead, markers, clip edges, and frame grid.</span></div>
+          </div>
+
+          <p>
+            Visual track indicators are blue. Audio track indicators are green. Track labels and icons
+            remain visible so color is never the only way to identify content.
+          </p>
+        </section>
+
+        <section id="effects" data-search-section data-title="Effects and audio">
+          <p class="eyebrow">Layer</p>
+          <h2>Effects and audio</h2>
+          <p>
+            Choose a category in the Library, then click a preset to add it at the playhead or drag it
+            onto a precise timeline position. Select the resulting clip to edit it in the Inspector.
+          </p>
+
+          <div class="definition-list two-column">
+            <div><strong>Transitions</strong><span>Fades, flashes, wipes, and cut treatments.</span></div>
+            <div><strong>Camera FX</strong><span>Shake, zoom, swivel, focus, and FOV changes.</span></div>
+            <div><strong>Time</strong><span>Slow motion, speedups, freezes, and speed ramps.</span></div>
+            <div><strong>Text</strong><span>Titles, subtitles, and screen overlays.</span></div>
+            <div><strong>Lighting</strong><span>Lighting and post-processing changes.</span></div>
+            <div><strong>Audio</strong><span>SoundId, volume, and simple fade controls.</span></div>
+          </div>
+
+          <figure class="product-shot compact">
+            <img src="./assets/audio.png" alt="RoResolve audio track and inspector controls" />
+            <figcaption>Audio clips stay simple and use normal Roblox SoundIds.</figcaption>
+          </figure>
+        </section>
+
+        <section id="preview" data-search-section data-title="Preview">
+          <p class="eyebrow">Review</p>
+          <h2>Preview the cinematic</h2>
+          <p>
+            Press <strong>Play</strong> to preview all supported tracks in the Studio viewport. Press
+            <strong>Stop</strong> at any time to restore the camera and Lighting state from before playback.
+          </p>
+
+          <div class="notice neutral">
+            <strong>Preview is non-destructive.</strong>
+            <span>Temporary overlays, post-processing, sounds, camera state, and lighting are cleaned up when playback ends.</span>
+          </div>
+        </section>
+
+        <section id="export" data-search-section data-title="Export to game">
+          <p class="eyebrow">Ship</p>
+          <h2>Export to game</h2>
+          <p>
+            Open the project Inspector and press <strong>Export to Game</strong>. RoResolve validates the
+            timeline first and names the exact clip or property that needs attention.
+          </p>
+
+          <div class="file-tree" aria-label="Exported Roblox hierarchy">
+            <code>ReplicatedStorage</code>
+            <code class="indent-1">Cinematics</code>
+            <code class="indent-2">YourCinematic</code>
+            <code class="indent-3">Data</code>
+            <code class="indent-1">RoResolveRuntime</code>
+            <code class="indent-2">Client · Server · Sampler · Remote</code>
+            <code>StarterPlayer</code>
+            <code class="indent-1">StarterPlayerScripts</code>
+            <code class="indent-2">RoResolveRuntimeClient</code>
+          </div>
+
+          <div class="callout">
+            <strong>Nothing is installed until export</strong>
+            <p>
+              Opening RoResolve does not create <code>ReplicatedStorage.Cinematics</code> or runtime objects.
+              They are added only after an explicit export.
+            </p>
+          </div>
+        </section>
+
+        <section id="runtime" data-search-section data-title="Runtime API">
+          <p class="eyebrow">Code</p>
+          <h2>Runtime API</h2>
+          <p>Start an exported cinematic from a server Script with one call.</p>
+
+          <div class="code-block">
+            <div><span>Server Script</span><button type="button" data-copy="runtime-code">Copy</button></div>
+            <pre id="runtime-code"><code>local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local CinematicRuntime = require(ReplicatedStorage.RoResolveRuntime.Server)
+
+local handle, err = CinematicRuntime.Play(player, "BossIntro", {
+    CanSkip = false,
+    LockControls = true,
+    HideCoreGui = true,
+    PlaybackSpeed = 1,
+})
+
+if not handle then
+    warn(err)
+end</code></pre>
+          </div>
+
+          <h3>Playback options</h3>
+          <div class="action-table options-table" role="table" aria-label="Runtime options">
+            <div class="table-head" role="row"><span>Option</span><span>Purpose</span></div>
+            <div role="row"><code>CanSkip</code><span>Allows the player to hold Space to skip.</span></div>
+            <div role="row"><code>LockControls</code><span>Temporarily sinks movement and camera input.</span></div>
+            <div role="row"><code>HideCoreGui</code><span>Temporarily hides enabled Roblox CoreGui surfaces.</span></div>
+            <div role="row"><code>PlaybackSpeed</code><span>Playback multiplier from 0.05 through 8.</span></div>
+          </div>
+
+          <h3>Control active playback</h3>
+          <div class="code-block small">
+            <div><span>Playback handle</span><button type="button" data-copy="handle-code">Copy</button></div>
+            <pre id="handle-code"><code>handle:Pause()
+handle:Resume()
+handle:Stop()</code></pre>
+          </div>
+
+          <div class="notice warning">
+            <strong>Markers are presentation-only.</strong>
+            <span>Never use client-reported cinematic markers to grant rewards, deal damage, or unlock server progression.</span>
+          </div>
+        </section>
+
+        <section id="troubleshooting" data-search-section data-title="Troubleshooting">
+          <p class="eyebrow">Reference</p>
+          <h2>Troubleshooting</h2>
+
+          <details>
+            <summary>Create Clip cannot finish</summary>
+            <p>Capture at least two keyframes. If a point was deleted during review, add another before finishing.</p>
+          </details>
+          <details>
+            <summary>An automatic shot needs a target</summary>
+            <p>Select a Part or Model in the Studio viewport or Explorer, then insert the automatic shot again.</p>
+          </details>
+          <details>
+            <summary>A clip will not move, trim, or delete</summary>
+            <p>Check the track's L button. Unlock the track before editing its clips.</p>
+          </details>
+          <details>
+            <summary>Export is blocked</summary>
+            <p>Read the named export issue in the status message. Errors must be fixed; warnings can be exported but should be reviewed.</p>
+          </details>
+          <details>
+            <summary>The runtime does not start</summary>
+            <p>Confirm the project was exported, the name passed to Play matches the folder under ReplicatedStorage.Cinematics, and RoResolveRuntimeClient exists in StarterPlayerScripts.</p>
+          </details>
+          <details>
+            <summary>Camera or effects remain after preview</summary>
+            <p>Press Stop or close RoResolve. Cleanup restores the prior camera, FOV, overlays, post-processing, audio, and lighting.</p>
+          </details>
+        </section>
+
+        <footer>
+          <img src="./assets/roresolve-icon.png" alt="" />
+          <div><strong>RoResolve Documentation</strong><span>Version 0.9 Beta</span></div>
+          <a href="#overview">Back to top</a>
+        </footer>
+      </main>
+
+      <aside class="on-this-page" aria-label="On this page">
+        <p>On this page</p>
+        <a href="#getting-started">Getting started</a>
+        <a href="#camera-clips">Camera clips</a>
+        <a href="#timeline">Timeline editing</a>
+        <a href="#export">Export to game</a>
+        <a href="#runtime">Runtime API</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </aside>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./docs.js"></script>
+  </body>
+</html>
